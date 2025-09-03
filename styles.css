@@ -1,0 +1,469 @@
+/* 40代女性向けTODOアプリのスタイル */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ヘッダー */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.app-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #6b73ff;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.date-display {
+    font-size: 1.1rem;
+    color: #666;
+    font-weight: 300;
+}
+
+/* メインコンテンツ */
+.main-content {
+    display: grid;
+    gap: 30px;
+}
+
+/* フォームセクション */
+.add-todo-section {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.add-todo-section h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+
+.todo-form {
+    display: grid;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+label {
+    font-weight: 500;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+input, textarea, select {
+    padding: 12px 15px;
+    border: 2px solid #e0e6ed;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #6b73ff;
+    box-shadow: 0 0 0 3px rgba(107, 115, 255, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.add-btn {
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #6b73ff 0%, #9b59b6 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    justify-self: center;
+    min-width: 200px;
+}
+
+.add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(107, 115, 255, 0.3);
+}
+
+/* フィルターセクション */
+.filter-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.filter-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border: 2px solid #e0e6ed;
+    background: white;
+    color: #666;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: #6b73ff;
+    color: white;
+    border-color: #6b73ff;
+}
+
+.category-filter select {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 2px solid #e0e6ed;
+    font-size: 0.9rem;
+}
+
+/* 統計情報 */
+.todo-stats {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.stat {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.stat strong {
+    color: #333;
+    font-size: 1.1rem;
+}
+
+/* TODOリスト */
+.todo-list {
+    display: grid;
+    gap: 15px;
+}
+
+.todo-item {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid #6b73ff;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.todo-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.todo-item.completed {
+    opacity: 0.7;
+    border-left-color: #27ae60;
+}
+
+.todo-item.overdue {
+    border-left-color: #e74c3c;
+    background: linear-gradient(135deg, #fff 0%, #ffe6e6 100%);
+}
+
+.todo-item.high-priority {
+    border-left-color: #ff6b6b;
+}
+
+.todo-item.medium-priority {
+    border-left-color: #feca57;
+}
+
+.todo-item.low-priority {
+    border-left-color: #48dbfb;
+}
+
+.todo-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.todo-checkbox {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    cursor: pointer;
+}
+
+.todo-content {
+    flex: 1;
+}
+
+.todo-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.todo-title.completed {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.todo-description {
+    color: #666;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.todo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+.todo-category {
+    background: #6b73ff;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+.category-work { background: #3498db; }
+.category-shopping { background: #e67e22; }
+.category-personal { background: #9b59b6; }
+.category-health { background: #27ae60; }
+.category-family { background: #f39c12; }
+.category-other { background: #95a5a6; }
+
+.todo-due-date {
+    color: #666;
+    font-weight: 500;
+}
+
+.todo-due-date.overdue {
+    color: #e74c3c;
+    font-weight: 700;
+}
+
+.todo-due-date.due-soon {
+    color: #f39c12;
+    font-weight: 700;
+}
+
+.todo-priority {
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+}
+
+.priority-high { background: #ffebee; color: #c62828; }
+.priority-medium { background: #fff8e1; color: #f57c00; }
+.priority-low { background: #e8f5e8; color: #388e3c; }
+
+.todo-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.action-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.edit-btn {
+    background: #3498db;
+    color: white;
+}
+
+.delete-btn {
+    background: #e74c3c;
+    color: white;
+}
+
+.action-btn:hover {
+    opacity: 0.8;
+}
+
+/* 空の状態 */
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+    font-size: 1.1rem;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* 通知 */
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.notification {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-left: 4px solid #6b73ff;
+    margin-bottom: 10px;
+    animation: slideIn 0.3s ease;
+    max-width: 300px;
+}
+
+.notification.warning {
+    border-left-color: #f39c12;
+    background: #fff8e1;
+}
+
+.notification.error {
+    border-left-color: #e74c3c;
+    background: #ffebee;
+}
+
+.notification.success {
+    border-left-color: #27ae60;
+    background: #e8f5e8;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .app-title {
+        font-size: 1.8rem;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .filter-section {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .filter-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .todo-stats {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .notification-container {
+        left: 20px;
+        right: 20px;
+        top: 20px;
+    }
+    
+    .notification {
+        max-width: none;
+    }
+}
+
+/* 印刷スタイル */
+@media print {
+    body {
+        background: white;
+    }
+    
+    .add-todo-section,
+    .filter-section,
+    .notification-container {
+        display: none;
+    }
+    
+    .todo-item {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        margin-bottom: 10px;
+    }
+    
+    .action-btn {
+        display: none;
+    }
+}
